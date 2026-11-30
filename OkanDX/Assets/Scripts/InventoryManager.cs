@@ -113,6 +113,25 @@ public class InventoryManager : MonoBehaviour
     }
 
     /// <summary>
+    /// 指定した ID のアイテムを、同じスロットのまま別のアイテムに入れ替える（見つかったら true）
+    /// </summary>
+    public bool ReplaceItem(string oldItemID, Item newItem)
+    {
+        if (string.IsNullOrEmpty(oldItemID) || newItem == null) return false;
+
+        for (int i = 0; i < itemSlots.Count; i++)
+        {
+            Item current = itemSlots[i].CurrentItem;
+            if (current == null || current.id != oldItemID) continue;
+
+            itemSlots[i].SetItem(newItem);
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// 指定した ID のアイテムを 1 つ削除する（見つかったら true）
     /// </summary>
     public bool RemoveItemByID(string itemID)
