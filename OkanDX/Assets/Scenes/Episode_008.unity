@@ -2986,7 +2986,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14e909cf0d4003646beae8da27b2dcb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objectType: 0
+  objectType: 3
   clickAnimationTargets: []
   examineMessage: "\u304A\u30B5\u30E0\u30E9\u30A4\u3055\u3093\u5927\u4E08\u592B\u3084\u308D\u304B\u3002\u3002\u3002"
   itemData:
@@ -3007,12 +3007,13 @@ MonoBehaviour:
   changedStateSprite: {fileID: 0}
   targetUIImage: {fileID: 0}
   beforeStateObjects: []
-  afterStateObjects: []
-  requiredItemID: key_01
+  afterStateObjects:
+  - {fileID: 707419656}
+  requiredItemID: Item_0811
   consumeItemOnUse: 1
-  wrongItemMessage: "\u9375\u304C\u304B\u304B\u3063\u3066\u3044\u308B\u3002"
-  successMessage: "\u9375\u3092\u4F7F\u3063\u3066\u958B\u3051\u305F\uFF01"
-  afterUnlockedMessage: "\u3059\u3067\u306B\u958B\u3044\u3066\u3044\u308B\u3002"
+  wrongItemMessage: "\u304A\u30B5\u30E0\u30E9\u30A4\u3055\u3093\u5927\u4E08\u592B\u3084\u308D\u304B\u3002\u3002\u3002"
+  successMessage: 
+  afterUnlockedMessage: "\u304A\u30B5\u30E0\u30E9\u30A4\u3055\u3093\u5927\u4E08\u592B\u3084\u308D\u304B\u3002\u3002\u3002"
   multiSprites: []
   stepObjects: []
   hidePreviousStepObject: 1
@@ -7969,7 +7970,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objectType: 0
   clickAnimationTargets: []
-  examineMessage: 3
+  examineMessage: 
   itemData:
     id: 
     itemName: 
