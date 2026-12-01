@@ -33,6 +33,19 @@ public class ShakeTargetOnEnable : MonoBehaviour, IPointerClickHandler
     [Tooltip("揺れ始めるまでの待ち時間（秒）")]
     [SerializeField] private float delay = 0f;
 
+    [Header("■ 傾き（首振り）で揺らす")]
+    [Tooltip("ON にすると、位置ではなく左右に傾けてカタカタ揺らす（揺れる時間は上の「揺れる時間」を使う）")]
+    [SerializeField] private bool tiltMode = false;
+
+    [Tooltip("最初に傾く角度（度）。だんだん小さくなって止まる")]
+    [SerializeField] private float tiltAngle = 6f;
+
+    [Tooltip("左右に傾く回数")]
+    [SerializeField] private int tiltCount = 4;
+
+    [Tooltip("ON: 下の端を中心に傾く（置いてある物がカタカタ揺れる感じ） / OFF: Pivot を中心に傾く")]
+    [SerializeField] private bool tiltAroundBottom = true;
+
     [Header("■ 表示されたときに揺らす")]
     [Tooltip("ON にすると、このオブジェクトが表示された瞬間に揺らす")]
     [SerializeField] private bool shakeOnEnable = true;
@@ -43,6 +56,7 @@ public class ShakeTargetOnEnable : MonoBehaviour, IPointerClickHandler
 
     private Tween shakeTween;
     private Vector3 currentOffset;
+    private float currentTilt;
 
     // ================================================
     // 表示・非表示
@@ -80,6 +94,12 @@ public class ShakeTargetOnEnable : MonoBehaviour, IPointerClickHandler
 
         StopShake();
 
+        if (tiltMode)
+        {
+            PlayTilt();
+            return;
+        }
+
         shakeTween = DOTween.Shake(
                 () => currentOffset,
                 offset =>
@@ -110,7 +130,63 @@ public class ShakeTargetOnEnable : MonoBehaviour, IPointerClickHandler
 
     private void RemoveOffset()
     {
-        if (target != null) target.anchoredPosition -= (Vector2)currentOffset;
+        if (target != null)
+        {
+            target.anchoredPosition -= (Vector2)currentOffset;
+            ApplyTilt(0f);
+        }
         currentOffset = Vector3.zero;
+        currentTilt = 0f;
+    }
+
+    // ================================================
+    // 傾き（首振り）
+    // ================================================
+    // ----
+    // 左右に交互に傾けて、だんだん小さくして止める
+    // ----
+    private void PlayTilt()
+    {
+        int count = Mathf.Max(1, tiltCount);
+        float segment = duration / (count + 1);
+
+        var sequence = DOTween.Sequence();
+        for (int i = 0; i < count; i++)
+        {
+            float sign = (i % 2 == 0) ? 1f : -1f;
+            float angle = tiltAngle * (1f - (float)i / count) * sign;
+            sequence.Append(DOTween.To(() => currentTilt, ApplyTilt, angle, segment).SetEase(Ease.InOutSine));
+        }
+        sequence.Append(DOTween.To(() => currentTilt, ApplyTilt, 0f, segment).SetEase(Ease.InOutSine));
+
+        shakeTween = sequence
+            .SetDelay(delay)
+            .SetLink(gameObject)
+            .OnComplete(RemoveOffset);
+    }
+
+    // ----
+    // 今の傾きとの差だけ回す（下の端を中心にするときは位置も合わせる）
+    // ----
+    private void ApplyTilt(float angle)
+    {
+        if (target == null) return;
+
+        float delta = angle - currentTilt;
+        if (Mathf.Approximately(delta, 0f)) return;
+
+        Quaternion rotation = Quaternion.Euler(0f, 0f, delta);
+
+        if (tiltAroundBottom)
+        {
+            // Pivot から下の端の中央までの向き（親の座標）を回転させて、回った分だけ位置をずらす
+            Rect rect = target.rect;
+            Vector3 toBottom = new Vector3((0.5f - target.pivot.x) * rect.width, -target.pivot.y * rect.height, 0f);
+            Vector3 toBottomInParent = target.localRotation * Vector3.Scale(toBottom, target.localScale);
+            target.anchoredPosition += (Vector2)(toBottomInParent - rotation * toBottomInParent);
+        }
+
+        target.localRotation = rotation * target.localRotation;
+        currentTilt = angle;
     }
 }
