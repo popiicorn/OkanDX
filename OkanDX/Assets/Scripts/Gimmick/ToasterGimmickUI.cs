@@ -137,8 +137,46 @@ public class ToasterGimmickUI : MonoBehaviour
     [Tooltip("1 回跳ねるのにかける時間（秒）")]
     [SerializeField] private float bounceDuration = 0.3f;
 
+    [System.Serializable]
+    public class NextRound
+    {
+        [Tooltip("このアイテムを選んでトースターをクリックすると、トースターをリセットしてパネルを開く")]
+        public string requiredItemID;
+
+        [Tooltip("トースターに入れたらアイテムを持ち物から消すか")]
+        public bool consumeItem = true;
+
+        [Tooltip("アイテムを入れたときに表示するオブジェクト（トースターに入ったパンなど）")]
+        public GameObject[] showObjectsOnInsert;
+
+        [Tooltip("この回で正解した（トースターをセットした）ときに非表示にするオブジェクト（1 回目の「正解したとき」の設定に加えて）")]
+        public GameObject[] hideObjectsOnSolved;
+
+        [Tooltip("この回で正解した（トースターをセットした）ときに表示するオブジェクト（1 回目の「正解したとき」の設定に加えて）")]
+        public GameObject[] showObjectsOnSolved;
+
+        [Tooltip("飛び出すときに非表示にするオブジェクト")]
+        public GameObject[] hideObjectsOnLaunch;
+
+        [Tooltip("飛び出すときに表示するオブジェクト")]
+        public GameObject[] showObjectsOnLaunch;
+
+        [Tooltip("表示して飛ばすオブジェクト")]
+        public RectTransform launchObject;
+
+        [Tooltip("着地する位置（オブジェクトの中心。今の親の中の座標）")]
+        public Vector2 landingPosition;
+    }
+
+    [Header("■ 2 回目以降（別のアイテムを入れてもう一度）")]
+    [Tooltip("1 回目（上の設定）のあと、順番に使う。ダイヤルの正解・タイミング・跳ね方は 1 回目と同じ")]
+    [SerializeField] private NextRound[] nextRounds;
+
     private bool isSolved = false;
     private bool hasLaunched = false;
+
+    // 今何回目か（0 = 1 回目。1 以上なら nextRounds[activeRound - 1] を使う）
+    private int activeRound = 0;
     private bool isSwitchMoving = false;
     private Tween switchTween;
     private bool canCloseMessage = false;
@@ -296,6 +334,15 @@ public class ToasterGimmickUI : MonoBehaviour
     {
         SetActiveAll(hideObjectsOnSolved, false);
         SetActiveAll(showObjectsOnSolved, true);
+
+        // 2 回目以降は、その回だけの非表示も行う
+        NextRound round = GetNextRound();
+        if (round != null)
+        {
+            SetActiveAll(round.hideObjectsOnSolved, false);
+            SetActiveAll(round.showObjectsOnSolved, true);
+        }
+
         onSolved.Invoke();
 
         ShowMessage(solvedMessage);
@@ -309,33 +356,93 @@ public class ToasterGimmickUI : MonoBehaviour
     // ----
     private void Launch()
     {
-        SetActiveAll(hideObjectsOnLaunch, false);
-        SetActiveAll(showObjectsOnLaunch, true);
+        // 今の回の設定を使う（1 回目は上の設定、2 回目以降は nextRounds）
+        NextRound round = GetNextRound();
+        RectTransform target = GetLaunchObject();
+        Vector2 landing = round != null ? round.landingPosition : landingPosition;
 
-        // ほかのオブジェクトより手前を飛ぶように、部屋の View の子にする（見た目の位置はそのまま）
-        if (flightParent != null)
+        SetActiveAll(round != null ? round.hideObjectsOnLaunch : hideObjectsOnLaunch, false);
+        SetActiveAll(round != null ? round.showObjectsOnLaunch : showObjectsOnLaunch, true);
+
+        if (target == null)
         {
-            launchObject.SetParent(flightParent, true);
-            launchObject.SetAsLastSibling();
+            UnblockInput();
+            return;
         }
 
-        launchObject.gameObject.SetActive(true);
-        launchObject.DOKill();
+        // ほかのオブジェクトより手前を飛ぶように、部屋の View の子にする（1 回目だけ。見た目の位置はそのまま）
+        if (round == null && flightParent != null)
+        {
+            target.SetParent(flightParent, true);
+            target.SetAsLastSibling();
+        }
+
+        target.gameObject.SetActive(true);
+        target.DOKill();
 
         var sequence = DOTween.Sequence();
-        sequence.Append(launchObject.DOJumpAnchorPos(landingPosition, launchJumpPower, 1, launchDuration).SetEase(Ease.Linear));
+        sequence.Append(target.DOJumpAnchorPos(landing, launchJumpPower, 1, launchDuration).SetEase(Ease.Linear));
         if (bounceHeights != null)
         {
             foreach (var height in bounceHeights)
             {
                 if (height <= 0f) continue;
-                sequence.Append(launchObject.DOJumpAnchorPos(landingPosition, height, 1, bounceDuration).SetEase(Ease.Linear));
+                sequence.Append(target.DOJumpAnchorPos(landing, height, 1, bounceDuration).SetEase(Ease.Linear));
             }
         }
         // 着地して跳ね終わったら、クリックできるように戻す
         sequence.OnComplete(UnblockInput);
         sequence.OnKill(UnblockInput);
-        sequence.SetLink(launchObject.gameObject);
+        sequence.SetLink(target.gameObject);
+    }
+
+    // ----
+    // 今の回の設定（1 回目なら null）
+    // ----
+    private NextRound GetNextRound()
+    {
+        if (activeRound <= 0 || nextRounds == null || activeRound > nextRounds.Length) return null;
+        return nextRounds[activeRound - 1];
+    }
+
+    // ----
+    // 今の回に飛ばすオブジェクト
+    // ----
+    private RectTransform GetLaunchObject()
+    {
+        NextRound round = GetNextRound();
+        return round != null ? round.launchObject : launchObject;
+    }
+
+    // ----
+    // 次の回のために、ダイヤル・スイッチ・正解の状態を最初に戻す
+    // ----
+    private void ResetForNextRound()
+    {
+        isSolved = false;
+        hasLaunched = false;
+        isSwitchMoving = false;
+
+        if (dials != null)
+        {
+            foreach (var dial in dials)
+            {
+                if (dial == null || dial.rotateTarget == null) continue;
+                if (dial.tween != null) dial.tween.Kill();
+                dial.step = 0;
+                dial.currentAngle = 0f;
+                dial.displayAngle = 0f;
+                dial.rotateTarget.localRotation = Quaternion.Euler(0f, 0f, dial.baseAngle);
+            }
+        }
+
+        if (switchTarget != null)
+        {
+            if (switchTween != null) switchTween.Kill();
+            switchTarget.anchoredPosition = new Vector2(switchTarget.anchoredPosition.x, switchUpY);
+        }
+
+        HideMessageImmediate();
     }
 
     // ----
@@ -437,6 +544,9 @@ public class ToasterGimmickUI : MonoBehaviour
     {
         if (isSolved)
         {
+            // 飛び出した後に、次の回のアイテムを選んでいれば、トースターに入れてもう一度
+            if (hasLaunched && TryInsertNextItem()) return;
+
             if (!string.IsNullOrEmpty(afterSolvedClickMessage) && MessageUI.Instance != null)
             {
                 MessageUI.Instance.ShowMessage(afterSolvedClickMessage);
@@ -445,6 +555,26 @@ public class ToasterGimmickUI : MonoBehaviour
         }
 
         OpenPanel();
+    }
+
+    // ----
+    // 次の回のアイテムを選んでいたら、入れてトースターをリセットし、パネルを開く
+    // ----
+    private bool TryInsertNextItem()
+    {
+        if (nextRounds == null || activeRound >= nextRounds.Length || InventoryManager.Instance == null) return false;
+
+        NextRound next = nextRounds[activeRound];
+        Item selected = InventoryManager.Instance.SelectedItem;
+        if (next == null || selected == null || selected.id != next.requiredItemID) return false;
+
+        if (next.consumeItem) InventoryManager.Instance.RemoveSelectedItem();
+        SetActiveAll(next.showObjectsOnInsert, true);
+
+        activeRound++;
+        ResetForNextRound();
+        OpenPanel();
+        return true;
     }
 
     /// <summary>
@@ -479,8 +609,9 @@ public class ToasterGimmickUI : MonoBehaviour
     /// </summary>
     public void ClosePanel()
     {
-        // 正解した後に閉じたら、少し待って人形を飛び出させる
-        if (isSolved && !hasLaunched && launchObject != null)
+        // 正解した後に閉じたら、少し待って人形（2 回目以降はその回のもの）を飛び出させる
+        RectTransform currentLaunchObject = GetLaunchObject();
+        if (isSolved && !hasLaunched && currentLaunchObject != null)
         {
             hasLaunched = true;
 
@@ -488,7 +619,7 @@ public class ToasterGimmickUI : MonoBehaviour
             if (launchInputBlocker != null) launchInputBlocker.SetActive(true);
 
             DOVirtual.DelayedCall(launchDelay, Launch)
-                .SetLink(launchObject.gameObject);
+                .SetLink(currentLaunchObject.gameObject);
         }
 
         if (overlayCanvasGroup != null)
