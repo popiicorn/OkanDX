@@ -246,6 +246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u8D64\u8272\u306E\u3054\u307F\u888B"
   itemData:
     id: 
@@ -922,35 +923,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -200
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -66.666664
       objectReference: {fileID: 0}
     - target: {fileID: 5152609121449387038, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_Name
@@ -958,7 +959,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5152609121449387038, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6149116853635707771, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_sharedMaterial
@@ -966,19 +967,19 @@ PrefabInstance:
       objectReference: {fileID: 8983376597288854889, guid: e174ad731af4c43409724c85749afbe4, type: 2}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -333.3333
       objectReference: {fileID: 0}
     - target: {fileID: 8107843391747042523, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_sharedMaterial
@@ -996,6 +997,11 @@ PrefabInstance:
 --- !u!224 &208209549 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4224760407885332256, guid: d55f77c598faf744980f168d19328fc2, type: 3}
+  m_PrefabInstance: {fileID: 208209548}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &208209550 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5152609121449387038, guid: d55f77c598faf744980f168d19328fc2, type: 3}
   m_PrefabInstance: {fileID: 208209548}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &211946221
@@ -1167,6 +1173,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 7
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0501
@@ -1472,6 +1479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -2026,6 +2034,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -2206,7 +2215,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8083902533532677504, guid: 9b65230eea44db0469e3e9a2177e06f9, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8323615934153359878, guid: 9b65230eea44db0469e3e9a2177e06f9, type: 3}
       propertyPath: m_sharedMaterial
@@ -2227,12 +2236,17 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 416564889400838354, guid: 9b65230eea44db0469e3e9a2177e06f9, type: 3}
   m_PrefabInstance: {fileID: 426428205}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 426428208}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ebcd4fa3deaefd4b9c9321ded646df1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &426428208 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083902533532677504, guid: 9b65230eea44db0469e3e9a2177e06f9, type: 3}
+  m_PrefabInstance: {fileID: 426428205}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &509064789
 GameObject:
   m_ObjectHideFlags: 0
@@ -2370,7 +2384,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2027803231492633603, guid: d55f77c598faf744980f168d19328fc2, type: 3}
   m_PrefabInstance: {fileID: 208209548}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 208209550}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94af75a0a240cc747873fbcc191a0e7a, type: 3}
@@ -2427,6 +2441,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "931\u3068\u66F8\u304B\u308C\u3066\u308B"
   itemData:
     id: 
@@ -2549,6 +2564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: "\u3044\u3064\u3082\u306E\u3054\u307F\u7BB1"
   itemData:
     id: 
@@ -2644,7 +2660,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &714421528
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2728,6 +2744,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u5012\u308C\u305F\u3054\u307F\u7BB1"
   itemData:
     id: 
@@ -2928,6 +2945,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u9EC4\u8272\u306E\u3054\u307F\u888B"
   itemData:
     id: 
@@ -3162,6 +3180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 7
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0506
@@ -3694,6 +3713,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u60B2\u3057\u3044\u304A\u3068\u3093\u306E\u30D1\u30F3\u30C4"
   itemData:
     id: 
@@ -3965,6 +3985,7 @@ GameObject:
   - component: {fileID: 1086895145}
   - component: {fileID: 1086895144}
   - component: {fileID: 1086895143}
+  - component: {fileID: 1086895146}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -4065,6 +4086,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1086895146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086895141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c38a2bce2c2ba84b8ce948957412229, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targets:
+  - {fileID: 4516217698967151575}
+  - {fileID: 208209550}
+  - {fileID: 426428208}
+  - {fileID: 7263008748613983068}
 --- !u!1 &1122937876
 GameObject:
   m_ObjectHideFlags: 0
@@ -4410,6 +4448,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u7DD1\u8272\u306E\u3054\u307F\u888B"
   itemData:
     id: 
@@ -4547,6 +4586,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u9752\u8272\u306E\u3054\u307F\u888B"
   itemData:
     id: 
@@ -4803,6 +4843,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u3044\u3089\u3093\u306E\u304B\u3002\u3002\u3002\uFF1F"
   itemData:
     id: 
@@ -5135,6 +5176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0504
@@ -5257,6 +5299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: "\u3054\u307F\u306E\u65E5\u306F\u660E\u65E5"
   itemData:
     id: Item_0505
@@ -5459,6 +5502,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0503
@@ -5581,6 +5625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u96E8\u964D\u3063\u3066\u308B"
   itemData:
     id: 
@@ -5910,6 +5955,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u65E9\u304F\u6368\u3066\u305F\u3044\u65B0\u805E\u306E\u5C71"
   itemData:
     id: 
@@ -6107,6 +6153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0502
@@ -6230,6 +6277,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "100\u5747\u3067\u8CB7\u3063\u305F\u98A8\u666F\u753B"
   itemData:
     id: 
@@ -6352,6 +6400,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u4F7F\u3044\u7269\u306B\u306A\u3089\u306A\u3044\u30D3\u30CB\u30FC\u30EB\u888B"
   itemData:
     id: 
@@ -6688,6 +6737,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0504
@@ -7139,6 +7189,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u5168\u7136\u8D77\u304D\u3078\u3093"
   itemData:
     id: 
@@ -7254,6 +7305,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -8012,6 +8064,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u30AB\u30EC\u30F3\u30C0\u30FC\u3002\u3002\u3002\uFF1F"
   itemData:
     id: 
@@ -9182,9 +9235,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 380, y: 234}
+  m_AnchoredPosition: {x: -3.5, y: 234}
   m_SizeDelta: {x: 767, y: 408}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!224 &4510504755609054310
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9222,7 +9275,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4595862408780096478
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9926,7 +9979,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6324692287688722152, guid: 1237bc56aec77624abc3e34d8cc62b55, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9132650852310112031, guid: 1237bc56aec77624abc3e34d8cc62b55, type: 3}
       propertyPath: m_Pivot.x
@@ -10013,6 +10066,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1237bc56aec77624abc3e34d8cc62b55, type: 3}
+--- !u!1 &7263008748613983068 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6324692287688722152, guid: 1237bc56aec77624abc3e34d8cc62b55, type: 3}
+  m_PrefabInstance: {fileID: 7263008748613983067}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &7452443691706211826
 RectTransform:
   m_ObjectHideFlags: 0

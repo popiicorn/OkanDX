@@ -345,6 +345,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u591C\u306E9\u6642\u3084\u3067"
   itemData:
     id: 
@@ -356,6 +357,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 2
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -644,35 +646,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -200
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -66.666664
       objectReference: {fileID: 0}
     - target: {fileID: 5152609121449387038, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_Name
@@ -680,23 +682,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5152609121449387038, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -333.3333
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -706,6 +708,11 @@ PrefabInstance:
 --- !u!224 &208209549 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4224760407885332256, guid: d55f77c598faf744980f168d19328fc2, type: 3}
+  m_PrefabInstance: {fileID: 208209548}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &208209550 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5152609121449387038, guid: d55f77c598faf744980f168d19328fc2, type: 3}
   m_PrefabInstance: {fileID: 208209548}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &211946221
@@ -876,6 +883,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -887,6 +895,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -1457,6 +1466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -1468,6 +1478,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -1624,7 +1635,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8083902533532677504, guid: 9b65230eea44db0469e3e9a2177e06f9, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1641,12 +1652,17 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 416564889400838354, guid: 9b65230eea44db0469e3e9a2177e06f9, type: 3}
   m_PrefabInstance: {fileID: 426428205}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 426428208}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ebcd4fa3deaefd4b9c9321ded646df1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &426428208 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083902533532677504, guid: 9b65230eea44db0469e3e9a2177e06f9, type: 3}
+  m_PrefabInstance: {fileID: 426428205}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &441667587
 GameObject:
   m_ObjectHideFlags: 0
@@ -1679,6 +1695,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: "\u5A18\u306FVR\u306B\u8208\u5473\u304C\u3042\u308A\u305D\u3046\u3060"
   itemData:
     id: 
@@ -1690,6 +1707,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -1822,6 +1840,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0403
@@ -1833,6 +1852,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -2117,11 +2137,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1329986242360292900, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1329986242360292900, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1329986242360292900, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2133,11 +2153,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1329986242360292900, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 301.5
       objectReference: {fileID: 0}
     - target: {fileID: 1329986242360292900, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -275
       objectReference: {fileID: 0}
     - target: {fileID: 1581206881726929027, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2145,15 +2165,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1581206881726929027, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 284
       objectReference: {fileID: 0}
     - target: {fileID: 1739174908392485022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1739174908392485022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1739174908392485022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2165,10 +2185,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1739174908392485022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 1739174908392485022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: -275
+      objectReference: {fileID: 0}
+    - target: {fileID: 2476130148572906980, guid: c95654aafe017c148badaeda0c46c770, type: 3}
+      propertyPath: m_Pivot.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2476130148572906980, guid: c95654aafe017c148badaeda0c46c770, type: 3}
@@ -2185,7 +2209,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2476130148572906980, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 287
+      value: 83
       objectReference: {fileID: 0}
     - target: {fileID: 2749764238048414355, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_Pivot.x
@@ -2273,7 +2297,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2828890113912507034, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2843566518473835819, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2281,7 +2305,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2843566518473835819, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 284
       objectReference: {fileID: 0}
     - target: {fileID: 3048585849184079333, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_Sprite
@@ -2301,7 +2325,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4299672146307617065, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 284
       objectReference: {fileID: 0}
     - target: {fileID: 5016098581828887824, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_IsActive
@@ -2309,11 +2333,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5708044518666475022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5708044518666475022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5708044518666475022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2325,11 +2349,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5708044518666475022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 698.5
       objectReference: {fileID: 0}
     - target: {fileID: 5708044518666475022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -275
       objectReference: {fileID: 0}
     - target: {fileID: 6535995806953108946, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_IsActive
@@ -2466,7 +2490,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7480946996624125443, guid: c95654aafe017c148badaeda0c46c770, type: 3}
   m_PrefabInstance: {fileID: 545998948}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 939934889}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf809f81d890c924dae7d5d965e45238, type: 3}
@@ -2533,7 +2557,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2027803231492633603, guid: d55f77c598faf744980f168d19328fc2, type: 3}
   m_PrefabInstance: {fileID: 208209548}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 208209550}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94af75a0a240cc747873fbcc191a0e7a, type: 3}
@@ -2590,6 +2614,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 5
+  clickAnimationTargets: []
   examineMessage: "\u82E5\u304B\u308A\u3057\u9803\u306E\u304A\u3068\u3093\u306E\u5199\u771F"
   itemData:
     id: 
@@ -2601,6 +2626,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 2
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -2769,6 +2795,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u65B0\u66F2\u304C\u51FA\u305F\u3063\u3066\u3044\u3046\u3066\u305F\u306A\u3041"
   itemData:
     id: 
@@ -2780,6 +2807,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 2
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -2897,7 +2925,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4891344408866839756, guid: f971370da0ec31a4385f1081daf1166f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5663140183512973790, guid: f971370da0ec31a4385f1081daf1166f, type: 3}
       propertyPath: m_Pivot.x
@@ -2989,7 +3017,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3667250232510134275, guid: f971370da0ec31a4385f1081daf1166f, type: 3}
   m_PrefabInstance: {fileID: 790552912}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 790552915}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a59372688851be4c96847614c7a1bd9, type: 3}
@@ -2998,6 +3026,11 @@ MonoBehaviour:
 --- !u!224 &790552914 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5663140183512973790, guid: f971370da0ec31a4385f1081daf1166f, type: 3}
+  m_PrefabInstance: {fileID: 790552912}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &790552915 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4891344408866839756, guid: f971370da0ec31a4385f1081daf1166f, type: 3}
   m_PrefabInstance: {fileID: 790552912}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &797965766
@@ -3254,6 +3287,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0401
@@ -3265,6 +3299,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -3454,6 +3489,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: "\u672C\u3055\u304B\u3055\u307E\u3084\u3067\u3002\u3002\u3002"
   itemData:
     id: 
@@ -3465,6 +3501,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -3653,6 +3690,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0406
@@ -3664,6 +3702,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 3
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects:
@@ -3724,6 +3763,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 937695233}
   m_CullTransparentMesh: 1
+--- !u!1 &939934889 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2828890113912507034, guid: c95654aafe017c148badaeda0c46c770, type: 3}
+  m_PrefabInstance: {fileID: 545998948}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &989520847
 GameObject:
   m_ObjectHideFlags: 0
@@ -4165,6 +4209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0402
@@ -4176,6 +4221,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -4327,6 +4373,7 @@ GameObject:
   - component: {fileID: 1086895145}
   - component: {fileID: 1086895144}
   - component: {fileID: 1086895143}
+  - component: {fileID: 1086895146}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -4427,6 +4474,25 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1086895146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086895141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c38a2bce2c2ba84b8ce948957412229, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targets:
+  - {fileID: 790552915}
+  - {fileID: 1588263102}
+  - {fileID: 939934889}
+  - {fileID: 208209550}
+  - {fileID: 426428208}
+  - {fileID: 7263008748613983068}
 --- !u!1 &1135818720
 GameObject:
   m_ObjectHideFlags: 0
@@ -4733,6 +4799,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u65B0\u66F2\u300C\u304A\u8179\u306F\u3059\u3044\u3066\u306A\u3044\u305C\u300D\n\u304C\u6D41\u308C\u3066\u308B"
   itemData:
     id: 
@@ -4744,6 +4811,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -4854,6 +4922,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u7C73\u5C4B\u304B\u3089\u3082\u3089\u3063\u305F\u30AB\u30EC\u30F3\u30C0\u30FC"
   itemData:
     id: 
@@ -4865,6 +4934,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -4934,7 +5004,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7480946996624125443, guid: c95654aafe017c148badaeda0c46c770, type: 3}
   m_PrefabInstance: {fileID: 1644990760}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1588263102}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf809f81d890c924dae7d5d965e45238, type: 3}
@@ -5214,6 +5284,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u5272\u308C\u305F\u305B\u3093\u3079\u3044"
   itemData:
     id: 
@@ -5225,6 +5296,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 2
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -5631,6 +5703,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0404
@@ -5642,6 +5715,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -5828,6 +5902,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u306B\u3083\u30FC\u3093\u306B\u3083\n(\u305B\u3093\u3079\u3044\u5272\u308C\u3068\u308B\u304C\u306A)"
   itemData:
     id: 
@@ -5839,6 +5914,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 2
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -6006,6 +6082,11 @@ MonoBehaviour:
   optionalScrambleMode: 0
   optionalShakeRandomnessMode: 0
   optionalString: 
+--- !u!1 &1588263102 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2828890113912507034, guid: c95654aafe017c148badaeda0c46c770, type: 3}
+  m_PrefabInstance: {fileID: 1644990760}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1596919419
 GameObject:
   m_ObjectHideFlags: 0
@@ -6266,11 +6347,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1329986242360292900, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1329986242360292900, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1329986242360292900, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.x
@@ -6282,11 +6363,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1329986242360292900, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 301.5
       objectReference: {fileID: 0}
     - target: {fileID: 1329986242360292900, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -275
       objectReference: {fileID: 0}
     - target: {fileID: 1581206881726929027, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.x
@@ -6294,15 +6375,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1581206881726929027, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 284
       objectReference: {fileID: 0}
     - target: {fileID: 1739174908392485022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1739174908392485022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1739174908392485022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.x
@@ -6314,10 +6395,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1739174908392485022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 1739174908392485022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: -275
+      objectReference: {fileID: 0}
+    - target: {fileID: 2476130148572906980, guid: c95654aafe017c148badaeda0c46c770, type: 3}
+      propertyPath: m_Pivot.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2476130148572906980, guid: c95654aafe017c148badaeda0c46c770, type: 3}
@@ -6334,7 +6419,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2476130148572906980, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 256
+      value: 52
       objectReference: {fileID: 0}
     - target: {fileID: 2749764238048414355, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_Pivot.x
@@ -6422,7 +6507,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2828890113912507034, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2843566518473835819, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.x
@@ -6430,7 +6515,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2843566518473835819, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 284
       objectReference: {fileID: 0}
     - target: {fileID: 3048585849184079333, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_Sprite
@@ -6478,7 +6563,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4299672146307617065, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 284
       objectReference: {fileID: 0}
     - target: {fileID: 5016098581828887824, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_IsActive
@@ -6486,11 +6571,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5708044518666475022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5708044518666475022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5708044518666475022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_SizeDelta.x
@@ -6502,11 +6587,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5708044518666475022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 698.5
       objectReference: {fileID: 0}
     - target: {fileID: 5708044518666475022, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -275
       objectReference: {fileID: 0}
     - target: {fileID: 6165349090128197434, guid: c95654aafe017c148badaeda0c46c770, type: 3}
       propertyPath: m_Color.b
@@ -6787,6 +6872,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u304B\u3089\u3063\u307D"
   itemData:
     id: 
@@ -6798,6 +6884,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -6908,6 +6995,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u76EE\u3001\u3053\u308F\u3044\u3063\u3066"
   itemData:
     id: 
@@ -6919,6 +7007,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 2
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -7029,6 +7118,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u3054\u307F\u306E\u65E5\u306F\u660E\u65E5"
   itemData:
     id: 
@@ -7040,6 +7130,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 2
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -7287,6 +7378,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u3055\u3063\u304D\u304A\u3084\u3064\u98DF\u3079\u3067"
   itemData:
     id: 
@@ -7298,6 +7390,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 2
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -7529,6 +7622,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u3050\u3063\u3059\u308A\u5BDD\u3066\u306F\u308B\u308F"
   itemData:
     id: 
@@ -7540,6 +7634,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -7650,6 +7745,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0405
@@ -7661,6 +7757,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 3
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects:
   - {fileID: 1819467407}
@@ -7777,6 +7874,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 6
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -7788,6 +7886,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -7906,6 +8005,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: "\u7279\u306B\u5909\u308F\u3063\u305F\u3068\u3053\u308D\u306F\u306A\u3044\u3088\u3046\u3060\u3002"
   itemData:
     id: key0101
@@ -7917,6 +8017,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -8150,6 +8251,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: "\u7279\u306B\u5909\u308F\u3063\u305F\u3068\u3053\u308D\u306F\u306A\u3044\u3088\u3046\u3060\u3002"
   itemData:
     id: key0102
@@ -8161,6 +8263,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -8236,6 +8339,7 @@ MonoBehaviour:
   currentEpisodeData: {fileID: 11400000, guid: e6d952f9d3478ab40b5e899b0917ea83, type: 2}
   targetEpisodeData: {fileID: 0}
   nextEpisodeNumber: 5
+  resultSceneName: ResultScene
 --- !u!114 &2027501334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8414,6 +8518,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u6C17\u6301\u3061\u3088\u304F\u6B4C\u3063\u3066\u308B"
   itemData:
     id: 
@@ -8425,6 +8530,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 2
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -9286,7 +9392,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6324692287688722152, guid: 1237bc56aec77624abc3e34d8cc62b55, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9132650852310112031, guid: 1237bc56aec77624abc3e34d8cc62b55, type: 3}
       propertyPath: m_Pivot.x
@@ -9373,6 +9479,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1237bc56aec77624abc3e34d8cc62b55, type: 3}
+--- !u!1 &7263008748613983068 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6324692287688722152, guid: 1237bc56aec77624abc3e34d8cc62b55, type: 3}
+  m_PrefabInstance: {fileID: 7263008748613983067}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

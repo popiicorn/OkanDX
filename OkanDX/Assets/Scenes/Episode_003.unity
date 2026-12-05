@@ -336,6 +336,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u300C\u306B\u3083\u3001\u306B\u3083\u3001\u306B\u3083\u30FC\u3093\u306B\u3083\u300D\n\u6B4C\u8A5E\u3092\u8003\u3048\u3066\u308B"
   itemData:
     id: 
@@ -347,6 +348,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 1
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -544,35 +546,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 4376753137469884662, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -200
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 4578465755174604803, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -66.666664
       objectReference: {fileID: 0}
     - target: {fileID: 5152609121449387038, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_Name
@@ -580,23 +582,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5152609121449387038, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 7738379579239740665, guid: d55f77c598faf744980f168d19328fc2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -333.3333
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -606,6 +608,11 @@ PrefabInstance:
 --- !u!224 &208209549 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4224760407885332256, guid: d55f77c598faf744980f168d19328fc2, type: 3}
+  m_PrefabInstance: {fileID: 208209548}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &208209550 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5152609121449387038, guid: d55f77c598faf744980f168d19328fc2, type: 3}
   m_PrefabInstance: {fileID: 208209548}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &211522179
@@ -659,6 +666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -670,6 +678,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -783,6 +792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0301
@@ -794,6 +804,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -1017,6 +1028,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u606F\u5B50\u304C\u597D\u304D\u306A\u6B4C\u624B"
   itemData:
     id: 
@@ -1028,6 +1040,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -1138,6 +1151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u4ECA\u65E5\u306F\u3054\u307F\u306E\u65E5\u3061\u3083\u3046\u3067"
   itemData:
     id: 
@@ -1149,6 +1163,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 2
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -1332,6 +1347,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u300C\u30C9\u30A2\u306E\u8CBC\u308A\u7D19\u3092\u8ABF\u3079\u3066\u307F\u300D\n\u3068\u3044\u3046\u30E1\u30FC\u30EB\u304C\u304D\u3066\u308B"
   itemData:
     id: 
@@ -1343,6 +1359,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -1501,6 +1518,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u30AA\u30EA\u30B8\u30CA\u30EB\u66F2\u300C\u304A\u8179\u3044\u3063\u3071\u3044\u300D\u306E\u4F5C\u66F2\u4E2D"
   itemData:
     id: 
@@ -1512,6 +1530,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -1684,7 +1703,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8083902533532677504, guid: 9b65230eea44db0469e3e9a2177e06f9, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1701,12 +1720,17 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 416564889400838354, guid: 9b65230eea44db0469e3e9a2177e06f9, type: 3}
   m_PrefabInstance: {fileID: 426428205}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 426428208}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ebcd4fa3deaefd4b9c9321ded646df1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &426428208 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8083902533532677504, guid: 9b65230eea44db0469e3e9a2177e06f9, type: 3}
+  m_PrefabInstance: {fileID: 426428205}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &528529401
 GameObject:
   m_ObjectHideFlags: 0
@@ -1758,6 +1782,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u7DD1\u306E\u5E3D\u5B50"
   itemData:
     id: 
@@ -1769,6 +1794,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -1908,7 +1934,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2027803231492633603, guid: d55f77c598faf744980f168d19328fc2, type: 3}
   m_PrefabInstance: {fileID: 208209548}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 208209550}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94af75a0a240cc747873fbcc191a0e7a, type: 3}
@@ -1966,6 +1992,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u300C\u30E1\u30FC\u30EB\u3092\u307F\u3066\u304F\u3060\u3055\u3044\u300D\n\u304A\u304B\u3093\u3088\u308A"
   itemData:
     id: 
@@ -1977,6 +2004,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -2162,6 +2190,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0303
@@ -2173,6 +2202,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -2330,6 +2360,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 2
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -2341,6 +2372,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 1
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -2527,6 +2559,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -2538,6 +2571,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -2761,6 +2795,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u6628\u65E5\u306E\u3042\u3081\u3061\u3083\u3093"
   itemData:
     id: 
@@ -2772,6 +2807,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -2958,6 +2994,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: "\u7279\u306B\u5909\u308F\u3063\u305F\u3068\u3053\u308D\u306F\u306A\u3044\u3088\u3046\u3060\u3002"
   itemData:
     id: key0102
@@ -2969,6 +3006,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -3159,6 +3197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -3170,6 +3209,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -3562,6 +3602,7 @@ GameObject:
   - component: {fileID: 1086895145}
   - component: {fileID: 1086895144}
   - component: {fileID: 1086895143}
+  - component: {fileID: 1086895146}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -3661,6 +3702,21 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1086895146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086895141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c38a2bce2c2ba84b8ce948957412229, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targets:
+  - {fileID: 208209550}
+  - {fileID: 426428208}
 --- !u!1 &1135818720
 GameObject:
   m_ObjectHideFlags: 0
@@ -3967,6 +4023,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "3\u6642\u306F\u304A\u3084\u3064\u306E\u6642\u9593"
   itemData:
     id: 
@@ -3978,6 +4035,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -4088,6 +4146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u5B9F\u306F\u30AE\u30BF\u30FC\u306A\u3093\u304B\u5F3E\u304B\u308C\u3078\u3093"
   itemData:
     id: 
@@ -4099,6 +4158,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -4212,6 +4272,7 @@ MonoBehaviour:
   currentEpisodeData: {fileID: 11400000, guid: 68078293795167846b493db1ec7e5480, type: 2}
   targetEpisodeData: {fileID: 0}
   nextEpisodeNumber: 4
+  resultSceneName: ResultScene
 --- !u!114 &1347428773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4673,6 +4734,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -4684,6 +4746,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -5086,6 +5149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0304
@@ -5097,6 +5161,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -5698,6 +5763,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 0
+  clickAnimationTargets: []
   examineMessage: "\u9EC4\u8272\u306E\u5E3D\u5B50"
   itemData:
     id: 
@@ -5709,6 +5775,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -5857,6 +5924,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: "\u7279\u306B\u5909\u308F\u3063\u305F\u3068\u3053\u308D\u306F\u306A\u3044\u3088\u3046\u3060\u3002"
   itemData:
     id: key0101
@@ -5868,6 +5936,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -6009,6 +6078,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: "\u7279\u306B\u5909\u308F\u3063\u305F\u3068\u3053\u308D\u306F\u306A\u3044\u3088\u3046\u3060\u3002"
   itemData:
     id: key0102
@@ -6020,6 +6090,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -6092,6 +6163,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: "\u7279\u306B\u5909\u308F\u3063\u305F\u3068\u3053\u308D\u306F\u306A\u3044\u3088\u3046\u3060\u3002"
   itemData:
     id: key0101
@@ -6103,6 +6175,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -6349,6 +6422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 1
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: Item_0302
@@ -6360,6 +6434,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
@@ -6508,6 +6583,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectType: 3
+  clickAnimationTargets: []
   examineMessage: 
   itemData:
     id: 
@@ -6519,6 +6595,7 @@ MonoBehaviour:
     detailMessage: 
   itemPostAction: 0
   itemGetPanelColor: {r: 1, g: 1, b: 0.6666667, a: 1}
+  breakLineInGetMessage: 0
   changedSprite: {fileID: 0}
   hideObjects: []
   newObjects: []
