@@ -50,6 +50,9 @@ public class ShakeTargetOnEnable : MonoBehaviour, IPointerClickHandler
     [Tooltip("ON にすると、このオブジェクトが表示された瞬間に揺らす")]
     [SerializeField] private bool shakeOnEnable = true;
 
+    [Tooltip("ON にすると、表示されたときに揺らすのは最初の 1 回だけ（部屋を移動して戻ってきたときなどは揺らさない）")]
+    [SerializeField] private bool shakeOnEnableOnlyOnce = false;
+
     [Header("■ クリックでも揺らす")]
     [Tooltip("このアイテムを選んだ状態でクリックしたときにも揺らす（空ならクリックでは揺らさない）")]
     [SerializeField] private string shakeOnClickItemID = "";
@@ -57,13 +60,18 @@ public class ShakeTargetOnEnable : MonoBehaviour, IPointerClickHandler
     private Tween shakeTween;
     private Vector3 currentOffset;
     private float currentTilt;
+    private bool hasShakenOnEnable = false;
 
     // ================================================
     // 表示・非表示
     // ================================================
     private void OnEnable()
     {
-        if (shakeOnEnable) PlayShake();
+        if (!shakeOnEnable) return;
+        if (shakeOnEnableOnlyOnce && hasShakenOnEnable) return;
+
+        hasShakenOnEnable = true;
+        PlayShake();
     }
 
     private void OnDisable()

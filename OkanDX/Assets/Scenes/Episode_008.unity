@@ -3862,7 +3862,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &714421528
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10109,6 +10109,7 @@ MonoBehaviour:
   tiltCount: 4
   tiltAroundBottom: 1
   shakeOnEnable: 1
+  shakeOnEnableOnlyOnce: 1
   shakeOnClickItemID: 
 --- !u!1 &1457061001
 GameObject:
