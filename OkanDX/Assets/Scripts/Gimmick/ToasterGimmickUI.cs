@@ -142,6 +142,7 @@ public class ToasterGimmickUI : MonoBehaviour
     private bool isSwitchMoving = false;
     private Tween switchTween;
     private bool canCloseMessage = false;
+    private bool isOpening = false;
 
     /// <summary>正解したか</summary>
     public bool IsSolved => isSolved;
@@ -155,7 +156,9 @@ public class ToasterGimmickUI : MonoBehaviour
 
         SetupDials();
         SetupSwitch();
-        HideImmediate();
+
+        // シーンで非表示のまま保存されていて、開くときに初めて Awake が呼ばれた場合は隠さない
+        if (!isOpening) HideImmediate();
     }
 
     private void OnDestroy()
@@ -449,7 +452,9 @@ public class ToasterGimmickUI : MonoBehaviour
     /// </summary>
     public void OpenPanel()
     {
+        isOpening = true;
         gameObject.SetActive(true);
+        isOpening = false;
 
         if (overlayCanvasGroup != null)
         {
