@@ -558,7 +558,7 @@ public class ToasterGimmickUI : MonoBehaviour
     }
 
     // ----
-    // 次の回のアイテムを選んでいたら、入れてトースターをリセットし、パネルを開く
+    // 次の回のアイテムを選んでいたら、入れてトースターをリセットする（パネルは、次にトースターをクリックしたときに開く）
     // ----
     private bool TryInsertNextItem()
     {
@@ -573,7 +573,6 @@ public class ToasterGimmickUI : MonoBehaviour
 
         activeRound++;
         ResetForNextRound();
-        OpenPanel();
         return true;
     }
 
