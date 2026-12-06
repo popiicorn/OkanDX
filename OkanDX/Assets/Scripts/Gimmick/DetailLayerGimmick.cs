@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using TMPro;
 using DG.Tweening;
 
@@ -50,8 +51,21 @@ public class DetailLayerGimmick : MonoBehaviour
     [SerializeField] private float messagePopupDuration = 0.25f;
     [SerializeField] private float messageHideDuration = 0.15f;
 
+    [Header("■ カーソル")]
+    [Tooltip("指定したアイテムを選んで今の段の絵に乗せている間、マウスに付いて動く絵（空なら何もしない）。" +
+             "クリックに反応しないよう Raycast Target はオフにする。絵の Pivot の位置がマウスの先端になる")]
+    [SerializeField] private Image cursorImage;
+
+    [Tooltip("ON: 絵を出している間、いつものカーソルを隠す")]
+    [SerializeField] private bool hideSystemCursor = true;
+
     private int currentStep = 0;
     private bool canCloseMessage = false;
+    private bool isHovering = false;
+    private bool isCursorShown = false;
+    private RectTransform cursorRect;
+    private RectTransform cursorParentRect;
+    private Canvas cursorCanvas;
 
     /// <summary>全部進んだか</summary>
     public bool IsCompleted => stepImages == null || currentStep >= stepImages.Length;
@@ -80,7 +94,12 @@ public class DetailLayerGimmick : MonoBehaviour
 
             int index = i;
             button.onClick.AddListener(() => OnClickStep(index));
+
+            // マウスが絵に乗ったか・外れたかを受け取る（透明な部分は上の設定どおり反応しない）
+            AddHoverEvents(image.gameObject);
         }
+
+        SetupCursor();
     }
 
     private void OnEnable()
@@ -92,11 +111,14 @@ public class DetailLayerGimmick : MonoBehaviour
     private void OnDisable()
     {
         HideMessageImmediate();
+        isHovering = false;
+        SetCursorShown(false);
     }
 
     private void OnDestroy()
     {
         if (messageWindowObject != null) messageWindowObject.transform.DOKill();
+        SetCursorShown(false);
     }
 
     // ================================================
@@ -164,15 +186,98 @@ public class DetailLayerGimmick : MonoBehaviour
     }
 
     // ================================================
-    // パネル内のメッセージ（ItemDetailPickupGimmick と同じ動き）
+    // カーソル
+    // ================================================
+    private void SetupCursor()
+    {
+        if (cursorImage == null) return;
+
+        cursorImage.raycastTarget = false;
+        cursorRect = cursorImage.rectTransform;
+        cursorParentRect = cursorRect.parent as RectTransform;
+        cursorCanvas = cursorImage.canvas != null ? cursorImage.canvas.rootCanvas : null;
+        cursorImage.gameObject.SetActive(false);
+    }
+
+    // ----
+    // 絵にマウスが乗った・外れたときのイベントを登録する
+    // ----
+    private void AddHoverEvents(GameObject target)
+    {
+        var trigger = target.GetComponent<EventTrigger>();
+        if (trigger == null) trigger = target.AddComponent<EventTrigger>();
+
+        var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+        enter.callback.AddListener(_ => isHovering = true);
+        trigger.triggers.Add(enter);
+
+        var exit = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+        exit.callback.AddListener(_ => isHovering = false);
+        trigger.triggers.Add(exit);
+    }
+
+    // ----
+    // 指定したアイテムを選んで、今の段の絵に乗せているか
+    // ----
+    private bool ShouldShowCursor()
+    {
+        if (cursorImage == null || !isHovering || IsCompleted) return false;
+        if (layerRoot != null && !layerRoot.activeInHierarchy) return false;
+
+        Item selected = InventoryManager.Instance != null ? InventoryManager.Instance.SelectedItem : null;
+        return selected != null && selected.id == requiredItemID;
+    }
+
+    // ----
+    // カーソルの絵を出す・消す
+    // ----
+    private void SetCursorShown(bool shown)
+    {
+        if (isCursorShown == shown) return;
+        isCursorShown = shown;
+
+        if (cursorImage != null)
+        {
+            cursorImage.gameObject.SetActive(shown);
+            if (shown) cursorRect.SetAsLastSibling();
+        }
+        if (hideSystemCursor) Cursor.visible = !shown;
+    }
+
+    // ----
+    // カーソルの絵をマウスの位置に動かす
+    // ----
+    private void FollowMouse()
+    {
+        if (cursorRect == null || cursorParentRect == null) return;
+
+        Camera cam = null;
+        if (cursorCanvas != null && cursorCanvas.renderMode != RenderMode.ScreenSpaceOverlay) cam = cursorCanvas.worldCamera;
+
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(cursorParentRect, Input.mousePosition, cam, out Vector2 localPoint))
+        {
+            cursorRect.localPosition = localPoint;
+        }
+    }
+
+    // ================================================
+    // 毎フレームの処理（カーソル・パネル内のメッセージ）
     // ================================================
     private void Update()
     {
+        // アイテムの選択が変わったときにもすぐ切り替わるよう、毎フレーム確認する
+        SetCursorShown(ShouldShowCursor());
+        if (isCursorShown) FollowMouse();
+
         if (canCloseMessage && Input.GetMouseButtonDown(0))
         {
             HideMessage();
         }
     }
+
+    // ================================================
+    // パネル内のメッセージ（ItemDetailPickupGimmick と同じ動き）
+    // ================================================
 
     private void ShowMessage(string text)
     {

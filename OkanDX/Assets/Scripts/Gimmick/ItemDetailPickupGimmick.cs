@@ -122,6 +122,21 @@ public class ItemDetailPickupGimmick : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// 獲得できるアイテムの中から、指定した ID のアイテムを探す（なければ null）
+    /// </summary>
+    public Item FindGiveItem(string itemID)
+    {
+        if (entries == null) return null;
+
+        foreach (var entry in entries)
+        {
+            if (entry == null || entry.giveItem == null) continue;
+            if (entry.giveItem.id == itemID) return entry.giveItem;
+        }
+        return null;
+    }
+
     // ================================================
     // ボタンの出し分け
     // ================================================

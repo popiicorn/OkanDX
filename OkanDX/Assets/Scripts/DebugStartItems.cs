@@ -46,7 +46,7 @@ public class DebugStartItems : MonoBehaviour
             Item item = FindItemInScene(id);
             if (item == null)
             {
-                Debug.LogWarning($"[DebugStartItems] ID [{id}] のアイテムを持つ ClickableObject がシーン内に見つかりません");
+                Debug.LogWarning($"[DebugStartItems] ID [{id}] のアイテムがシーン内（ClickableObject / ItemDetailPickupGimmick）に見つかりません");
                 continue;
             }
 
@@ -56,7 +56,7 @@ public class DebugStartItems : MonoBehaviour
     }
 
     // ----
-    // シーン内の ClickableObject（非表示含む）から指定 ID のアイテムデータを探す
+    // シーン内の ClickableObject・ItemDetailPickupGimmick（非表示含む）から指定 ID のアイテムデータを探す
     // ----
     private Item FindItemInScene(string id)
     {
@@ -72,6 +72,14 @@ public class DebugStartItems : MonoBehaviour
         {
             Item data = field.GetValue(obj) as Item;
             if (data != null && data.id == id) return data;
+        }
+
+        // アイテム詳細パネルで拾うアイテム（ItemDetailPickupGimmick）からも探す
+        ItemDetailPickupGimmick[] pickups = FindObjectsByType<ItemDetailPickupGimmick>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (ItemDetailPickupGimmick pickup in pickups)
+        {
+            Item data = pickup.FindGiveItem(id);
+            if (data != null) return data;
         }
 
         return null;
