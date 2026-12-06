@@ -73,6 +73,7 @@ public class ActivateOnPlay : MonoBehaviour
             || behaviour is ScratchPaintGimmickUI
             || behaviour is ToasterGimmickUI
             || behaviour is RiceCookerGimmickUI
-            || behaviour is BreakerGimmickUI;
+            || behaviour is BreakerGimmickUI
+            || behaviour is BarrelGimmickUI;
     }
 }

@@ -105,6 +105,24 @@ public class ItemDetailPickupGimmick : MonoBehaviour
     }
 
     // ================================================
+    // 拾ったかどうか
+    // ================================================
+    /// <summary>
+    /// 指定したアイテムの詳細から、もう拾ったか（そのアイテムの設定がなければ true）
+    /// </summary>
+    public bool HasPicked(string detailItemID)
+    {
+        if (entries == null) return true;
+
+        foreach (var entry in entries)
+        {
+            if (entry == null || entry.detailItemID != detailItemID) continue;
+            if (!entry.hasPicked) return false;
+        }
+        return true;
+    }
+
+    // ================================================
     // ボタンの出し分け
     // ================================================
     /// <summary>
