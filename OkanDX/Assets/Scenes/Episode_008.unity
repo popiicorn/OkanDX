@@ -2904,6 +2904,7 @@ RectTransform:
   - {fileID: 1269618417}
   - {fileID: 1453576842}
   - {fileID: 1026794152}
+  - {fileID: 1169850126}
   - {fileID: 1976547982}
   - {fileID: 1210474740}
   m_Father: {fileID: 1086895142}
@@ -12098,11 +12099,11 @@ RectTransform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 218522124}
-  m_Father: {fileID: 1976547982}
+  m_Father: {fileID: 334604905}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 14, y: 376}
+  m_AnchoredPosition: {x: 14, y: 171}
   m_SizeDelta: {x: 167, y: 315}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1169850127
@@ -12721,24 +12722,28 @@ MonoBehaviour:
   - itemID: Item_0805
     floorItem: {fileID: 822635410}
     setObject: {fileID: 1688683521}
+    roomSetObject: {fileID: 1131818358}
     hole: {fileID: 776975523}
     startX: -400
     startStep: 1
   - itemID: Item_0803
     floorItem: {fileID: 1494525773}
     setObject: {fileID: 1252881304}
+    roomSetObject: {fileID: 593530250}
     hole: {fileID: 235942075}
     startX: -360
     startStep: 2
   - itemID: Item_0801
     floorItem: {fileID: 375143585}
     setObject: {fileID: 845537745}
+    roomSetObject: {fileID: 1670415331}
     hole: {fileID: 2083952719}
     startX: 380
     startStep: 3
   - itemID: Item_0802
     floorItem: {fileID: 431750116}
     setObject: {fileID: 2025500000}
+    roomSetObject: {fileID: 1197730280}
     hole: {fileID: 14971354}
     startX: 420
     startStep: 1
@@ -12762,23 +12767,26 @@ MonoBehaviour:
   launchInputBlocker: {fileID: 1883158037}
   hideObjectsOnLaunch:
   - {fileID: 304594097}
-  showObjectsOnLaunch: []
-  launchObject: {fileID: 1169850126}
-  rollTarget: {fileID: 1976547982}
+  showObjectsOnLaunch:
+  - {fileID: 1169850125}
+  launchObject: {fileID: 1976547982}
+  rollTarget: {fileID: 0}
   rollCorner: {x: -98, y: 0}
   rollAngle: 90
   rollOffset: {x: -30, y: -127}
   rollDuration: 0.8
   rollDelay: 0
-  afterLaunchClickMessage: "\u58CA\u3057\u3066\u3082\u30FC\u305F\u304B\u306A\u3002\u3002\u3002"
+  afterLaunchClickMessage: "\u3053\u3063\u3061\u304C\u98DB\u3076\u3093\u3084"
   flightParent: {fileID: 334604905}
-  landingPosition: {x: 260, y: 40}
-  launchJumpPower: 800
-  launchDuration: 1.2
+  landingPosition: {x: 320, y: -200}
+  launchJumpPower: 600
+  launchDuration: 1
+  useLandingAngle: 1
+  landingAngle: -70
   bounceHeights:
-  - 80
-  - 30
-  bounceDuration: 0.3
+  - 50
+  - 20
+  bounceDuration: 0.25
   messageWindowObject: {fileID: 472003635}
   messageText: {fileID: 2077994527}
   messageStartScale: 0.5
@@ -19048,12 +19056,11 @@ RectTransform:
   m_Children:
   - {fileID: 304594098}
   - {fileID: 1615339604}
-  - {fileID: 1169850126}
   m_Father: {fileID: 334604905}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 8.999997}
+  m_AnchoredPosition: {x: 0, y: 9.2}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.59}
 --- !u!114 &1976547983

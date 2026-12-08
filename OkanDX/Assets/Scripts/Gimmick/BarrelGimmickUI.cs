@@ -25,6 +25,9 @@ public class BarrelGimmickUI : MonoBehaviour
         [Tooltip("刺さったときに表示する画像（樽に刺さった状態）")]
         public GameObject setObject;
 
+        [Tooltip("刺さったときに、部屋の樽にも表示するもの（空なら何もしない。最初は非表示になる）")]
+        public GameObject roomSetObject;
+
         [Tooltip("穴の位置と大きさ（この範囲にアイテムの画像が重なった状態でドロップすると刺さる）")]
         public RectTransform hole;
 
@@ -136,20 +139,20 @@ public class BarrelGimmickUI : MonoBehaviour
     [Tooltip("表示するオブジェクト")]
     [SerializeField] private GameObject[] showObjectsOnSolved;
 
-    [Header("■ 全部刺さった後にパネルを閉じたら、人形が飛び出す")]
-    [Tooltip("パネルを閉じてから飛び出すまでの時間（秒）")]
+    [Header("■ 全部刺さった後にパネルを閉じたら、オブジェクトが飛ぶ")]
+    [Tooltip("パネルを閉じてから飛ぶまでの時間（秒）")]
     [SerializeField] private float launchDelay = 0.4f;
 
-    [Tooltip("パネルを閉じてから、人形が着地して跳ね終わるまで表示して、画面のクリックを止める板（画面全体を覆う透明な Image。最初は非表示にしておく）")]
+    [Tooltip("パネルを閉じてから、飛んだオブジェクトが着地して跳ね終わるまで表示して、画面のクリックを止める板（画面全体を覆う透明な Image。最初は非表示にしておく）")]
     [SerializeField] private GameObject launchInputBlocker;
 
-    [Tooltip("飛び出すときに非表示にするオブジェクト（樽に入った人形など）")]
+    [Tooltip("飛ぶときに非表示にするオブジェクト（樽に入った人形など）")]
     [SerializeField] private GameObject[] hideObjectsOnLaunch;
 
-    [Tooltip("飛び出すときに表示するオブジェクト")]
+    [Tooltip("飛ぶときに表示するオブジェクト（その場に残る人形など）")]
     [SerializeField] private GameObject[] showObjectsOnLaunch;
 
-    [Tooltip("表示して飛ばすオブジェクト")]
+    [Tooltip("表示して飛ばすオブジェクト（部屋の樽など）")]
     [SerializeField] private RectTransform launchObject;
 
     [Header("■ 人形が飛ぶときに、部屋の樽を転がす")]
@@ -171,7 +174,7 @@ public class BarrelGimmickUI : MonoBehaviour
     [Tooltip("人形が飛び始めてから倒れ始めるまでの時間（秒）")]
     [SerializeField] private float rollDelay = 0f;
 
-    [Tooltip("人形が飛んだ後に樽をクリックしたときのメッセージ（パネルは開かない）")]
+    [Tooltip("飛んだ後に樽をクリックしたときのメッセージ（パネルは開かない）")]
     [TextArea(2, 5)]
     [SerializeField] private string afterLaunchClickMessage = "もう飛ばすものがない";
 
@@ -181,11 +184,17 @@ public class BarrelGimmickUI : MonoBehaviour
     [Tooltip("着地する位置（オブジェクトの中心。flightParent を指定したらその中の座標、空なら今の親の中の座標）")]
     [SerializeField] private Vector2 landingPosition = new Vector2(250f, 40f);
 
-    [Tooltip("飛び上がる高さ（画面の外まで行く高さ）")]
+    [Tooltip("飛び上がる高さ")]
     [SerializeField] private float launchJumpPower = 800f;
 
     [Tooltip("飛んでから着地するまでの時間（秒）")]
     [SerializeField] private float launchDuration = 1.2f;
+
+    [Tooltip("ON: 飛んでいる間に回して、着地したときの回転 Z を landingAngle にする")]
+    [SerializeField] private bool useLandingAngle = false;
+
+    [Tooltip("着地したときの回転 Z（度）")]
+    [SerializeField] private float landingAngle = -70f;
 
     [Tooltip("着地後に跳ねる高さ（1 回目、2 回目…）")]
     [SerializeField] private float[] bounceHeights = { 80f, 30f };
@@ -247,6 +256,7 @@ public class BarrelGimmickUI : MonoBehaviour
 
             slot.state = STATE_NONE;
             if (slot.setObject != null) slot.setObject.SetActive(false);
+            if (slot.roomSetObject != null) slot.roomSetObject.SetActive(false);
 
             if (slot.floorItem == null) continue;
             slot.floorItem.gameObject.SetActive(false);
@@ -507,7 +517,7 @@ public class BarrelGimmickUI : MonoBehaviour
     }
 
     // ----
-    // 刺さる：床の画像を消して、刺さった画像をポヨンと出す。全部刺さったら正解
+    // 刺さる：床の画像を消して、刺さった画像をポヨンと出す（部屋の樽にも表示）。全部刺さったら正解
     // ----
     private void Stick(BarrelSlot slot)
     {
@@ -526,6 +536,9 @@ public class BarrelGimmickUI : MonoBehaviour
                 .SetUpdate(true)
                 .SetLink(slot.setObject);
         }
+
+        // 部屋の樽にも刺さった状態を表示する
+        if (slot.roomSetObject != null) slot.roomSetObject.SetActive(true);
 
         if (AreAllSet())
         {
@@ -656,10 +669,10 @@ public class BarrelGimmickUI : MonoBehaviour
     }
 
     // ================================================
-    // 人形が飛び出す（ToasterGimmickUI と同じ動き）
+    // オブジェクトが飛ぶ（ToasterGimmickUI と同じ動き）
     // ================================================
     // ----
-    // 樽の中の人形を消し、別の人形を画面の外まで飛ばして、着地点で跳ねさせる
+    // 樽の中の人形を消して別の人形を出し、指定したオブジェクト（樽）を飛ばして、着地点で跳ねさせる
     // ----
     private void Launch()
     {
@@ -682,11 +695,18 @@ public class BarrelGimmickUI : MonoBehaviour
         launchObject.gameObject.SetActive(true);
         launchObject.DOKill();
 
-        // 人形を樽から外した後で、樽を転がす
+        // 転がす樽が指定されていれば転がす（空なら何もしない）
         RollBarrel();
 
         var sequence = DOTween.Sequence();
         sequence.Append(launchObject.DOJumpAnchorPos(landingPosition, launchJumpPower, 1, launchDuration).SetEase(Ease.Linear));
+
+        // 飛んでいる間に回して、着地したときに指定の角度にする
+        if (useLandingAngle)
+        {
+            sequence.Insert(0f, launchObject.DOLocalRotate(new Vector3(0f, 0f, landingAngle), launchDuration).SetEase(Ease.OutQuad));
+        }
+
         if (bounceHeights != null)
         {
             foreach (var height in bounceHeights)
