@@ -6544,19 +6544,19 @@ MonoBehaviour:
   fishWaterSprite: {fileID: 21300000, guid: 6c5c9adddf2d44b4b96e3d3b79a098be, type: 3}
   fishOutSprite: {fileID: 21300000, guid: 92c75aca56d15524099995f64078bb84, type: 3}
   fishFacesRight: 0
-  fishWaterScale: 0.8
+  fishWaterScale: 0.7
   swimSpeed: 600
   turnIntervalRange: {x: 1, y: 2.5}
   fleeDistance: 200
-  fleeSpeedMultiplier: 2
+  fleeSpeedMultiplier: 1.2
   poiImage: {fileID: 1028345016}
   poiSprite: {fileID: 21300000, guid: f826e95f7e748a847a68a7db5f8ce200, type: 3}
   poiWaterSprite: {fileID: 21300000, guid: e808b89e6b24c594992ca4b8895212d6, type: 3}
   poiBrakeSprite: {fileID: 21300000, guid: b96fc6d506d151b4ba3c3323e7122f43, type: 3}
   poiBrakeWaterSprite: {fileID: 21300000, guid: 59ffad91c9dac764093d0f9dd6bf2cea, type: 3}
-  dipPoiScale: 0.8
+  dipPoiScale: 0.7
   hideSystemCursor: 1
-  catchRadius: 100
+  catchRadius: 150
   breakTime: 2.5
   brakeRatio: 1
   brokenMessage: "\u7834\u308C\u3066\u3082\u30FC\u305F\uFF01"
