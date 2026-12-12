@@ -6536,7 +6536,7 @@ MonoBehaviour:
   popupDuration: 0.25
   hideDuration: 0.15
   poiItemID: Item_0901
-  noPoiMessage: "\u91D1\u9B5A\u3002\u3002\u3002\uFF1F"
+  noPoiMessage: "\u306A\u3093\u304B\u6CF3\u3044\u3067\u308B"
   afterCaughtClickMessage: "\u6C34\u304C\u5165\u3063\u3066\u308B\u3060\u3051"
   waterArea: {fileID: 172859407}
   swimMargin: {x: 130, y: 70}
