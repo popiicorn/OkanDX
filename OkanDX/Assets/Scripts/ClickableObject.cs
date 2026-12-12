@@ -234,6 +234,16 @@ public class ClickableObject : MonoBehaviour, IPointerClickHandler
         });
     }
 
+    /// <summary>
+    /// アイテムをもう一度拾えるように戻す（破れたポイを別の場所に出し直すときなど）。表示はしないので、呼んだ側で SetActive(true) する
+    /// </summary>
+    public void ResetItemPickup()
+    {
+        hasGottenItem = false;
+        transform.DOKill();
+        transform.localScale = Vector3.one;
+    }
+
     private void OnItemClick()
     {
         if (hasGottenItem)
