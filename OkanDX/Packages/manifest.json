@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.coffee.ui-particle": "https://github.com/mob-sakai/ParticleEffectForUGUI.git?path=Packages/src#v4.15.1",
     "com.ivanmurzak.unity.mcp": "1.6.0",
     "com.unity.collab-proxy": "2.13.6",
     "com.unity.feature.2d": "2.0.1",
