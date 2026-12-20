@@ -76,6 +76,7 @@ public class ActivateOnPlay : MonoBehaviour
             || behaviour is BreakerGimmickUI
             || behaviour is BarrelGimmickUI
             || behaviour is GoldfishGimmickUI
-            || behaviour is DohyouGimmickUI;
+            || behaviour is DohyouGimmickUI
+            || behaviour is ClockGimmickUI;
     }
 }
