@@ -75,6 +75,7 @@ public class ActivateOnPlay : MonoBehaviour
             || behaviour is RiceCookerGimmickUI
             || behaviour is BreakerGimmickUI
             || behaviour is BarrelGimmickUI
-            || behaviour is GoldfishGimmickUI;
+            || behaviour is GoldfishGimmickUI
+            || behaviour is DohyouGimmickUI;
     }
 }
