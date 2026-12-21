@@ -19,10 +19,12 @@ public class ClickEventInterceptor : MonoBehaviour, IClickInterceptor
     // クリック処理（ClickableObject から呼ばれる）
     // ================================================
     /// <summary>
-    /// 登録したイベントを呼ぶ
+    /// 登録したイベントを呼ぶ（コンポーネントが無効のときは何もせず、ほかの処理に任せる）
     /// </summary>
     public bool TryInterceptClick()
     {
+        if (!enabled) return false;
+
         onClick.Invoke();
         return true;
     }

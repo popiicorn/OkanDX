@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,55 +12,59 @@ public class PictureMatchGimmickUI : MonoBehaviour
     [System.Serializable]
     public class PictureSlot
     {
-        [Tooltip("ŠG•¿‚ğ•\¦‚·‚éButtonƒRƒ“ƒ|[ƒlƒ“ƒgiImage•tj")]
+        [Tooltip("çµµæŸ„ã‚’è¡¨ç¤ºã™ã‚‹Buttonã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆï¼ˆImageä»˜ï¼‰")]
         public Button slotButton;
-        [Tooltip("‚±‚ÌƒXƒƒbƒg‚É•\¦‚³‚ê‚éŠG•¿Imagei–¢w’è‚Ìê‡‚ÍslotButton‚ÌImagej")]
+        [Tooltip("ã“ã®ã‚¹ãƒ­ãƒƒãƒˆã«è¡¨ç¤ºã•ã‚Œã‚‹çµµæŸ„Imageï¼ˆæœªæŒ‡å®šã®å ´åˆã¯slotButtonã®Imageï¼‰")]
         public Image slotImage;
-        [Tooltip("³‰ğ‚Æ‚È‚é‰æ‘œ‚ÌƒCƒ“ƒfƒbƒNƒXiPattern Sprites‚Ì—v‘f”Ô†: 0, 1, 2...j")]
+        [Tooltip("æ­£è§£ã¨ãªã‚‹ç”»åƒã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ï¼ˆPattern Spritesã®è¦ç´ ç•ªå·: 0, 1, 2...ï¼‰")]
         public int targetSpriteIndex;
+        [Tooltip("ã“ã®ã‚¹ãƒ­ãƒƒãƒˆå°‚ç”¨ã®çµµæŸ„ãƒªã‚¹ãƒˆï¼ˆ0ç•ª, 1ç•ª, 2ç•ª...ï¼‰ã€‚ç©ºãªã‚‰å…±é€šã® Pattern Sprites ã‚’ä½¿ã†")]
+        public List<Sprite> slotSprites = new List<Sprite>();
 
         [HideInInspector] public int currentIndex = 0;
     }
 
-    [Header("¡ ‰æ–Ê‘S‘ÌƒI[ƒo[ƒŒƒC")]
+    [Header("â–  ç”»é¢å…¨ä½“ã‚ªãƒ¼ãƒãƒ¼ãƒ¬ã‚¤")]
     [SerializeField] private CanvasGroup overlayCanvasGroup;
     [SerializeField] private float overlayAlpha = 0.6f;
 
-    [Header("¡ ƒƒCƒ“ƒpƒlƒ‹iƒMƒ~ƒbƒN˜gj")]
+    [Header("â–  ãƒ¡ã‚¤ãƒ³ãƒ‘ãƒãƒ«ï¼ˆã‚®ãƒŸãƒƒã‚¯æ ï¼‰")]
     [SerializeField] private Transform mainPanelTransform;
     [SerializeField] private Button mainCloseButton;
 
-    [Header("¡ ŠG•¿ƒXƒƒbƒgİ’è")]
-    [Tooltip("g—p‚·‚éŠG•¿ƒXƒvƒ‰ƒCƒg‚ÌƒŠƒXƒgi0”Ô, 1”Ô, 2”Ô...j")]
+    [Header("â–  çµµæŸ„ã‚¹ãƒ­ãƒƒãƒˆè¨­å®š")]
+    [Tooltip("ä½¿ç”¨ã™ã‚‹çµµæŸ„ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã®ãƒªã‚¹ãƒˆï¼ˆ0ç•ª, 1ç•ª, 2ç•ª...ï¼‰")]
     [SerializeField] private List<Sprite> patternSprites = new List<Sprite>();
 
-    [Tooltip("ŠeƒXƒƒbƒgi˜gj‚Ìİ’èƒŠƒXƒgi”CˆÓ‚Ì”İ’è‰Â”\j")]
+    [Tooltip("å„ã‚¹ãƒ­ãƒƒãƒˆï¼ˆæ ï¼‰ã®è¨­å®šãƒªã‚¹ãƒˆï¼ˆä»»æ„ã®æ•°è¨­å®šå¯èƒ½ï¼‰")]
     [SerializeField] private List<PictureSlot> slots = new List<PictureSlot>();
 
-    [Header("¡ ƒXƒƒbƒgƒ^ƒbƒv‚ÌŠgkƒAƒjƒ[ƒVƒ‡ƒ“İ’è")]
-    [Tooltip("ƒ^ƒbƒv‚É–c‚ç‚Ş‘å‚«‚³‚Ì”{—¦i—á: 1.15 ‚Å1.15”{‚É–c‚ç‚Şj")]
+    [Header("â–  ã‚¹ãƒ­ãƒƒãƒˆã‚¿ãƒƒãƒ—æ™‚ã®æ‹¡ç¸®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³è¨­å®š")]
+    [Tooltip("ã‚¿ãƒƒãƒ—æ™‚ã«è†¨ã‚‰ã‚€å¤§ãã•ã®å€ç‡ï¼ˆä¾‹: 1.15 ã§1.15å€ã«è†¨ã‚‰ã‚€ï¼‰")]
     [SerializeField] private float slotClickScale = 1.15f;
-    [Tooltip("•Ğ“¹‚É‚©‚©‚éŠÔi•bj")]
+    [Tooltip("ç‰‡é“ã«ã‹ã‹ã‚‹æ™‚é–“ï¼ˆç§’ï¼‰")]
     [SerializeField] private float slotClickDuration = 0.08f;
-    [Tooltip("ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì“®‚«iƒC[ƒWƒ“ƒOj")]
+    [Tooltip("ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®å‹•ãï¼ˆã‚¤ãƒ¼ã‚¸ãƒ³ã‚°ï¼‰")]
     [SerializeField] private Ease slotClickEase = Ease.OutQuad;
 
-    [Header("¡ ³‰ğ‚ÌƒƒbƒZ[ƒW•\¦İ’è")]
-    [Tooltip("³‰ğ‚É•\¦‚³‚¹‚éƒƒbƒZ[ƒWƒEƒBƒ“ƒhƒE“™‚ÌeƒIƒuƒWƒFƒNƒgi”CˆÓj")]
+    [Header("â–  æ­£è§£æ™‚ã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸è¡¨ç¤ºè¨­å®š")]
+    [Tooltip("æ­£è§£æ™‚ã«è¡¨ç¤ºã•ã›ã‚‹ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç­‰ã®è¦ªã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆï¼ˆä»»æ„ï¼‰")]
     [SerializeField] private GameObject messageWindowObject;
-    [Tooltip("³‰ğƒƒbƒZ[ƒW•\¦—pƒeƒLƒXƒgiTMPj")]
+    [Tooltip("æ­£è§£ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸è¡¨ç¤ºç”¨ãƒ†ã‚­ã‚¹ãƒˆï¼ˆTMPï¼‰")]
     [SerializeField] private TMP_Text messageText;
-    [Tooltip("³‰ğ‚É•\¦‚·‚é•¶Œ¾")]
+    [Tooltip("æ­£è§£æ™‚ã«è¡¨ç¤ºã™ã‚‹æ–‡è¨€")]
     [TextArea(2, 4)]
-    [SerializeField] private string solvedMessage = "”à‚ªŠJ‚¢‚½I";
+    [SerializeField] private string solvedMessage = "æ‰‰ãŒé–‹ã„ãŸï¼";
 
-    [Header("¡ ³‰ğ‚ÌƒMƒ~ƒbƒN˜A“®iƒIƒuƒWƒFƒNƒg‘€ìj")]
-    [Tooltip("³‰ğ‚É”ñ•\¦‚É‚·‚éƒIƒuƒWƒFƒNƒgŒQ")]
+    [Header("â–  æ­£è§£æ™‚ã®ã‚®ãƒŸãƒƒã‚¯é€£å‹•ï¼ˆã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆæ“ä½œï¼‰")]
+    [Tooltip("æ­£è§£æ™‚ã«éè¡¨ç¤ºã«ã™ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç¾¤")]
     [SerializeField] private GameObject[] hideObjectsOnSolved;
-    [Tooltip("³‰ğ‚É•\¦ioŒ»j‚³‚¹‚éƒIƒuƒWƒFƒNƒgŒQ")]
+    [Tooltip("æ­£è§£æ™‚ã«è¡¨ç¤ºï¼ˆå‡ºç¾ï¼‰ã•ã›ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç¾¤")]
     [SerializeField] private GameObject[] showObjectsOnSolved;
+    [Tooltip("æ­£è§£å¾Œã«ç„¡åŠ¹ã«ã™ã‚‹ã‚¯ãƒªãƒƒã‚¯å‡¦ç†ï¼ˆãƒ‘ãƒãƒ«ã‚’é–‹ãè¨­å®šãªã©ï¼‰ã€‚ç„¡åŠ¹ã«ãªã‚‹ã¨ã€åŒã˜ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æ¬¡ã®å‡¦ç†ï¼ˆClickToggleObjects ãªã©ï¼‰ãŒå‹•ã")]
+    [SerializeField] private ClickEventInterceptor[] disableClicksOnSolved;
 
-    [Header("¡ ƒ‚[ƒ_ƒ‹•\¦‰‰o")]
+    [Header("â–  ãƒ¢ãƒ¼ãƒ€ãƒ«è¡¨ç¤ºæ¼”å‡º")]
     [SerializeField] private float popupDuration = 0.25f;
     [SerializeField] private float hideDuration = 0.15f;
 
@@ -68,7 +72,7 @@ public class PictureMatchGimmickUI : MonoBehaviour
 
     private void Awake()
     {
-        /* ƒVƒ“ƒOƒ‹ƒgƒ“ˆ—‚ğƒRƒƒ“ƒgƒAƒEƒg/íœ
+        /* ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³å‡¦ç†ã‚’ã‚³ãƒ¡ãƒ³ãƒˆã‚¢ã‚¦ãƒˆ/å‰Šé™¤
         if (Instance == null)
         {
             Instance = this;
@@ -106,18 +110,21 @@ public class PictureMatchGimmickUI : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒXƒƒbƒgƒNƒŠƒbƒN‚Ìˆ—iŠG•¿Ø‚è‘Ö‚¦j
+    /// ã‚¹ãƒ­ãƒƒãƒˆã‚¯ãƒªãƒƒã‚¯æ™‚ã®å‡¦ç†ï¼ˆçµµæŸ„åˆ‡ã‚Šæ›¿ãˆï¼‰
     /// </summary>
     private void OnClickSlot(int slotIndex)
     {
-        if (isSolved || patternSprites.Count == 0) return;
+        if (isSolved) return;
 
         PictureSlot slot = slots[slotIndex];
-        // Ÿ‚Ì‰æ‘œ‚ÖØ‚è‘Ö‚¦iƒ‹[ƒvj
-        slot.currentIndex = (slot.currentIndex + 1) % patternSprites.Count;
+        List<Sprite> sprites = GetSprites(slot);
+        if (sprites.Count == 0) return;
+
+        // æ¬¡ã®ç”»åƒã¸åˆ‡ã‚Šæ›¿ãˆï¼ˆãƒ«ãƒ¼ãƒ—ï¼‰
+        slot.currentIndex = (slot.currentIndex + 1) % sprites.Count;
         UpdateSlotImage(slot);
 
-        // š ƒ^ƒbƒv‚ÌŠgkƒAƒjƒ[ƒVƒ‡ƒ“iƒCƒ“ƒXƒyƒNƒ^[‚Åİ’è‰Â”\j
+        // â˜… ã‚¿ãƒƒãƒ—æ™‚ã®æ‹¡ç¸®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ï¼ˆã‚¤ãƒ³ã‚¹ãƒšã‚¯ã‚¿ãƒ¼ã§è¨­å®šå¯èƒ½ï¼‰
         if (slot.slotButton != null)
         {
             slot.slotButton.transform.DOKill();
@@ -133,16 +140,26 @@ public class PictureMatchGimmickUI : MonoBehaviour
         CheckAnswer();
     }
 
+    // ----
+    // ã‚¹ãƒ­ãƒƒãƒˆã§ä½¿ã†çµµæŸ„ãƒªã‚¹ãƒˆï¼ˆå°‚ç”¨ãƒªã‚¹ãƒˆãŒç©ºãªã‚‰å…±é€šã® Pattern Spritesï¼‰
+    // ----
+    private List<Sprite> GetSprites(PictureSlot slot)
+    {
+        if (slot.slotSprites != null && slot.slotSprites.Count > 0) return slot.slotSprites;
+        return patternSprites;
+    }
+
     private void UpdateSlotImage(PictureSlot slot)
     {
-        if (slot.slotImage != null && patternSprites.Count > slot.currentIndex)
+        List<Sprite> sprites = GetSprites(slot);
+        if (slot.slotImage != null && sprites.Count > slot.currentIndex)
         {
-            slot.slotImage.sprite = patternSprites[slot.currentIndex];
+            slot.slotImage.sprite = sprites[slot.currentIndex];
         }
     }
 
     /// <summary>
-    /// ³‰ğ”»’èƒ`ƒFƒbƒN
+    /// æ­£è§£åˆ¤å®šãƒã‚§ãƒƒã‚¯
     /// </summary>
     private void CheckAnswer()
     {
@@ -167,7 +184,7 @@ public class PictureMatchGimmickUI : MonoBehaviour
 
     private void OnSolved()
     {
-        // ‡@ ƒƒbƒZ[ƒWƒEƒBƒ“ƒhƒE‚Ì•\¦•ƒeƒLƒXƒgXV
+        // â‘  ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®è¡¨ç¤ºï¼†ãƒ†ã‚­ã‚¹ãƒˆæ›´æ–°
         if (messageText != null)
         {
             messageText.text = solvedMessage;
@@ -181,12 +198,20 @@ public class PictureMatchGimmickUI : MonoBehaviour
             messageWindowObject.transform.DOScale(Vector3.one, 0.2f).SetEase(Ease.OutBack);
         }
 
-        // ‡A ˜A“®ƒIƒuƒWƒFƒNƒg‚Ì•\¦E”ñ•\¦Ø‚è‘Ö‚¦
+        // â‘¡ é€£å‹•ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®è¡¨ç¤ºãƒ»éè¡¨ç¤ºåˆ‡ã‚Šæ›¿ãˆ
         if (hideObjectsOnSolved != null)
         {
             foreach (var obj in hideObjectsOnSolved)
             {
                 if (obj != null) obj.SetActive(false);
+            }
+        }
+
+        if (disableClicksOnSolved != null)
+        {
+            foreach (var click in disableClicksOnSolved)
+            {
+                if (click != null) click.enabled = false;
             }
         }
 
@@ -203,13 +228,13 @@ public class PictureMatchGimmickUI : MonoBehaviour
     {
         gameObject.SetActive(true);
 
-        // ŠeƒXƒƒbƒg‚Ì•\¦‚ğXV
+        // å„ã‚¹ãƒ­ãƒƒãƒˆã®è¡¨ç¤ºã‚’æ›´æ–°
         foreach (var slot in slots)
         {
             UpdateSlotImage(slot);
         }
 
-        // ƒƒbƒZ[ƒWƒEƒBƒ“ƒhƒE‚ÍŠJ‚¢‚½‚Í”ñ•\¦i³‰ğÏ‚İ‚È‚ç•\¦j
+        // ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã¯é–‹ã„ãŸæ™‚ã¯éè¡¨ç¤ºï¼ˆæ­£è§£æ¸ˆã¿ãªã‚‰è¡¨ç¤ºï¼‰
         if (messageWindowObject != null)
         {
             messageWindowObject.SetActive(isSolved);

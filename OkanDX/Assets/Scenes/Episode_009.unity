@@ -158,7 +158,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 14, y: 267}
+  m_AnchoredPosition: {x: 42, y: 267}
   m_SizeDelta: {x: 767, y: 408}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &11004484
@@ -423,7 +423,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 301.5, y: -275}
-  m_SizeDelta: {x: 213, y: 0}
+  m_SizeDelta: {x: 213, y: 284}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &99055331
 MonoBehaviour:
@@ -745,7 +745,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 213, y: 0}
+  m_SizeDelta: {x: 213, y: 284}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &158043513
 MonoBehaviour:
@@ -5759,7 +5759,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4080a917dd5347c4f972680dfc0354a4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c9cf4e4e63bec44db5e833cb92f6f2b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5808,7 +5808,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 213, y: 0}
+  m_SizeDelta: {x: 213, y: 284}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1010653807
 GameObject:
@@ -7868,7 +7868,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 698.5, y: -275}
-  m_SizeDelta: {x: 213, y: 0}
+  m_SizeDelta: {x: 213, y: 284}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1278980842
 MonoBehaviour:
@@ -8078,7 +8078,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -123.7}
+  m_AnchoredPosition: {x: -2.3, y: -122.9}
   m_SizeDelta: {x: 275, y: 290}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1299828249
@@ -10048,7 +10048,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1614016920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10079,15 +10079,48 @@ MonoBehaviour:
   slots:
   - slotButton: {fileID: 99055334}
     slotImage: {fileID: 158043515}
-    targetSpriteIndex: 2
+    targetSpriteIndex: 8
+    slotSprites:
+    - {fileID: 21300000, guid: 4080a917dd5347c4f972680dfc0354a4, type: 3}
+    - {fileID: 21300000, guid: 34fadc463c0caba4389926347c04f157, type: 3}
+    - {fileID: 21300000, guid: cea1228d1efc7ad4eb8dc1d131bcdd61, type: 3}
+    - {fileID: 21300000, guid: 509edcc75ea72084b88b6ebfba439b01, type: 3}
+    - {fileID: 21300000, guid: 175149d087db53d49b0e57e5e7ac6119, type: 3}
+    - {fileID: 21300000, guid: 35a8374fa209f2442ab1b2f0457f07e7, type: 3}
+    - {fileID: 21300000, guid: 02c673a505014034b82ff827d1918ce7, type: 3}
+    - {fileID: 21300000, guid: f2c5f01a47a5b5e44a9884adf81637e0, type: 3}
+    - {fileID: 21300000, guid: f9ecce2f48ddb254880a54299986e8ca, type: 3}
+    - {fileID: 21300000, guid: 41c10b9b0d235a4448cfc6c57086943f, type: 3}
     currentIndex: 0
   - slotButton: {fileID: 1982559601}
     slotImage: {fileID: 1674639546}
-    targetSpriteIndex: 4
+    targetSpriteIndex: 5
+    slotSprites:
+    - {fileID: 21300000, guid: 12636f6f9e2b309428c72c020c93dae2, type: 3}
+    - {fileID: 21300000, guid: b6c1f3bd6b703ca479d56f057fd0d33b, type: 3}
+    - {fileID: 21300000, guid: c66bdf1a55eba8743a92058101e8f867, type: 3}
+    - {fileID: 21300000, guid: 463c55dba6423d243ae0855e76db8f79, type: 3}
+    - {fileID: 21300000, guid: 9cb89c9823a22eb44bdb8c85c215a10f, type: 3}
+    - {fileID: 21300000, guid: bfc0c19642600344ca7ae30ea322bc44, type: 3}
+    - {fileID: 21300000, guid: 35ef70e6bbfd9e34589a797a353b8ffc, type: 3}
+    - {fileID: 21300000, guid: 0ac0d54cac70d3a499fc7cd049505cba, type: 3}
+    - {fileID: 21300000, guid: 94ff5a4d66084f440aee06a9e3066f08, type: 3}
+    - {fileID: 21300000, guid: ff45e2b0ec26929449f037c2cebb5872, type: 3}
     currentIndex: 0
   - slotButton: {fileID: 1278980845}
     slotImage: {fileID: 999744210}
-    targetSpriteIndex: 8
+    targetSpriteIndex: 6
+    slotSprites:
+    - {fileID: 21300000, guid: 6c9cf4e4e63bec44db5e833cb92f6f2b, type: 3}
+    - {fileID: 21300000, guid: 36561aea281d68c4d8b42ca6bb9f98a7, type: 3}
+    - {fileID: 21300000, guid: c56e79598a4b80d4faac767fce1be006, type: 3}
+    - {fileID: 21300000, guid: 366fba453b10e884ebb7f645d961544d, type: 3}
+    - {fileID: 21300000, guid: 7b979c77c9d3fa24ba4547040e33530b, type: 3}
+    - {fileID: 21300000, guid: f43a83d4f59cb7f47ae3f456eb9ec79d, type: 3}
+    - {fileID: 21300000, guid: 37f2d4e753803aa44a5938991998c568, type: 3}
+    - {fileID: 21300000, guid: 3cb861e38b6824c48891a451de56d790, type: 3}
+    - {fileID: 21300000, guid: 5aca04788bb50a24c9b6abe5e25e4797, type: 3}
+    - {fileID: 21300000, guid: 8588c96ff15e6f04880c11560509600f, type: 3}
     currentIndex: 0
   slotClickScale: 1.05
   slotClickDuration: 0.05
@@ -10095,8 +10128,12 @@ MonoBehaviour:
   messageWindowObject: {fileID: 0}
   messageText: {fileID: 0}
   solvedMessage: 
-  hideObjectsOnSolved: []
-  showObjectsOnSolved: []
+  hideObjectsOnSolved:
+  - {fileID: 1299828247}
+  showObjectsOnSolved:
+  - {fileID: 1546190426}
+  disableClicksOnSolved:
+  - {fileID: 1299828253}
   popupDuration: 0.25
   hideDuration: 0.15
 --- !u!114 &1614016921
@@ -10297,7 +10334,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 213, y: 0}
+  m_SizeDelta: {x: 213, y: 284}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1674639544
 MonoBehaviour:
@@ -10341,7 +10378,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4080a917dd5347c4f972680dfc0354a4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 12636f6f9e2b309428c72c020c93dae2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -17748,7 +17785,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 500, y: -275}
-  m_SizeDelta: {x: 213, y: 0}
+  m_SizeDelta: {x: 213, y: 284}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1982559598
 MonoBehaviour:
