@@ -57,6 +57,9 @@ public class ShakeTargetOnEnable : MonoBehaviour, IPointerClickHandler
     [Tooltip("このアイテムを選んだ状態でクリックしたときにも揺らす（空ならクリックでは揺らさない）")]
     [SerializeField] private string shakeOnClickItemID = "";
 
+    [Tooltip("ON にすると、アイテムを選んでいなくても、クリックするたびに揺らす")]
+    [SerializeField] private bool shakeOnAnyClick = false;
+
     private Tween shakeTween;
     private Vector3 currentOffset;
     private float currentTilt;
@@ -83,10 +86,18 @@ public class ShakeTargetOnEnable : MonoBehaviour, IPointerClickHandler
     // クリック
     // ================================================
     /// <summary>
-    /// 指定したアイテムを選んでいれば揺らす
+    /// 「クリックするたびに揺らす」が ON か、指定したアイテムを選んでいれば揺らす
     /// </summary>
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (!enabled) return;
+
+        if (shakeOnAnyClick)
+        {
+            PlayShake();
+            return;
+        }
+
         if (string.IsNullOrEmpty(shakeOnClickItemID) || InventoryManager.Instance == null) return;
 
         Item selected = InventoryManager.Instance.SelectedItem;
