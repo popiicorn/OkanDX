@@ -54,6 +54,13 @@ public class OwanArrangeGimmick : MonoBehaviour
     [Tooltip("置く場所・元の場所へ動く時間（秒）")]
     [SerializeField] private float moveDuration = 0.2f;
 
+    [Header("■ クリックしたときのボヨン")]
+    [Tooltip("拡縮の大きさ（0.12 なら 88%～112%）")]
+    [SerializeField] private float bounceStrength = 0.12f;
+
+    [Tooltip("拡縮にかかる時間（秒）")]
+    [SerializeField] private float bounceDuration = 0.35f;
+
     [Header("■ 正解したとき")]
     [Tooltip("スライドして開く扉")]
     [SerializeField] private RectTransform door;
@@ -121,6 +128,16 @@ public class OwanArrangeGimmick : MonoBehaviour
     // ================================================
     // ドラッグ処理（OwanDragItem から呼ばれる）
     // ================================================
+    /// <summary>
+    /// お椀を押したとき：ボヨンと拡縮させる（正解したあとは反応しない）
+    /// </summary>
+    public void OnPressOwan(OwanDragItem owan)
+    {
+        if (isSolved) return;
+
+        owan.PlayBounce(bounceStrength, bounceDuration);
+    }
+
     /// <summary>
     /// お椀のドラッグを始める
     /// </summary>
