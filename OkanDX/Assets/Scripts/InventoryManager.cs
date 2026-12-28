@@ -132,6 +132,21 @@ public class InventoryManager : MonoBehaviour
     }
 
     /// <summary>
+    /// 指定した ID のアイテムを持っているか
+    /// </summary>
+    public bool HasItem(string itemID)
+    {
+        if (string.IsNullOrEmpty(itemID)) return false;
+
+        foreach (ItemSlot slot in itemSlots)
+        {
+            if (slot != null && slot.CurrentItem != null && slot.CurrentItem.id == itemID) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// 指定した ID のアイテムを 1 つ削除する（見つかったら true）
     /// </summary>
     public bool RemoveItemByID(string itemID)

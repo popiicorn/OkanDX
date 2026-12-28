@@ -6,7 +6,7 @@ using UnityEngine;
 // ★テスト用：リリース前にこのスクリプトとシーン上のコンポーネントを削除すること
 /// <summary>
 /// シーン開始時に、指定した ID のアイテムをアイテムボックスへ入れておくデバッグ用コンポーネント。
-/// アイテムの中身（名前・説明・アイコン）は、同じシーン内でそのアイテムを渡す ClickableObject から取得する。
+/// アイテムの中身（名前・説明・アイコン）は、同じシーン内でそのアイテムを渡す ClickableObject やギミックから取得する。
 /// </summary>
 public class DebugStartItems : MonoBehaviour
 {
@@ -46,7 +46,7 @@ public class DebugStartItems : MonoBehaviour
             Item item = FindItemInScene(id);
             if (item == null)
             {
-                Debug.LogWarning($"[DebugStartItems] ID [{id}] のアイテムがシーン内（ClickableObject / ItemDetailPickupGimmick）に見つかりません");
+                Debug.LogWarning($"[DebugStartItems] ID [{id}] のアイテムがシーン内に見つかりません");
                 continue;
             }
 
@@ -80,6 +80,30 @@ public class DebugStartItems : MonoBehaviour
         {
             Item data = pickup.FindGiveItem(id);
             if (data != null) return data;
+        }
+
+        return FindItemInGimmicks(id);
+    }
+
+    // ----
+    // ギミックで手に入るアイテム（インスペクタで設定した Item 型の項目）を、シーン内の全スクリプトから探す
+    // ----
+    private static Item FindItemInGimmicks(string id)
+    {
+        MonoBehaviour[] behaviours = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (MonoBehaviour behaviour in behaviours)
+        {
+            if (behaviour == null) continue;
+
+            FieldInfo[] fields = behaviour.GetType().GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            foreach (FieldInfo itemField in fields)
+            {
+                if (itemField.FieldType != typeof(Item)) continue;
+                if (!itemField.IsPublic && !itemField.IsDefined(typeof(SerializeField), false)) continue;
+
+                Item data = itemField.GetValue(behaviour) as Item;
+                if (data != null && data.id == id) return data;
+            }
         }
 
         return null;
