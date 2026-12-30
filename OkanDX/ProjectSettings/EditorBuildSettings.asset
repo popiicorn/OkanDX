@@ -45,6 +45,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Episode_009.unity
     guid: c08acdeeeccef94429d5c6590c6c6807
   - enabled: 1
+    path: Assets/Scenes/Episode_010.unity
+    guid: a2e58e33afff8224d9741f9886ad7854
+  - enabled: 1
     path: Assets/Scenes/MiniGame_001.unity
     guid: 571a26c99563ac3429734dd30162e4e1
   m_configObjects:
