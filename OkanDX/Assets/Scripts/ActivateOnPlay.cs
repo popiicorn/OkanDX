@@ -78,6 +78,7 @@ public class ActivateOnPlay : MonoBehaviour
             || behaviour is GoldfishGimmickUI
             || behaviour is DohyouGimmickUI
             || behaviour is ClockGimmickUI
-            || behaviour is NazonazoGimmickUI;
+            || behaviour is NazonazoGimmickUI
+            || behaviour is StationMapGimmickUI;
     }
 }
