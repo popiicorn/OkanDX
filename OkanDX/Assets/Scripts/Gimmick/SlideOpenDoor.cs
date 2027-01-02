@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 using DG.Tweening;
 
@@ -46,6 +47,10 @@ public class SlideOpenDoor : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField] private string openMessage = "あいたで";
 
+    [Header("■ 開き切ったときの処理")]
+    [Tooltip("開き切ったときに呼ぶ処理（電光掲示板の切り替えなど）")]
+    [SerializeField] private UnityEvent onOpened;
+
     private bool isOpened = false;
 
     // ================================================
@@ -76,7 +81,11 @@ public class SlideOpenDoor : MonoBehaviour
         sequence.AppendInterval(openDelay);
         if (leftDoor != null) sequence.Insert(openDelay, leftDoor.DOAnchorPosX(leftOpenX, openDuration).SetEase(openEase));
         if (rightDoor != null) sequence.Insert(openDelay, rightDoor.DOAnchorPosX(rightOpenX, openDuration).SetEase(openEase));
-        sequence.OnComplete(() => SetActiveAll(showOnOpened, true));
+        sequence.OnComplete(() =>
+        {
+            SetActiveAll(showOnOpened, true);
+            if (onOpened != null) onOpened.Invoke();
+        });
     }
 
     private static void SetActiveAll(GameObject[] objects, bool active)
